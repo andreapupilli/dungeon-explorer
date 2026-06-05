@@ -3,6 +3,7 @@ package it.unicam.cs.mpgc.rpg119072.service;
 import it.unicam.cs.mpgc.rpg119072.model.Dungeon;
 import it.unicam.cs.mpgc.rpg119072.model.Enemy;
 import it.unicam.cs.mpgc.rpg119072.model.Hero;
+import it.unicam.cs.mpgc.rpg119072.model.Stats;
 
 import java.util.Random;
 
@@ -28,7 +29,14 @@ public class BattleService {
             throw new IllegalArgumentException("Dungeon cannot be null.");
         }
 
-        Enemy enemy = dungeon.getEnemy();
+        Enemy enemy = new Enemy(
+                dungeon.getEnemy().getName(),
+                new Stats(
+                        dungeon.getEnemy().getStats().getMaxHealth(),
+                        dungeon.getEnemy().getStats().getAttack(),
+                        dungeon.getEnemy().getStats().getDefense()
+                )
+        );
         StringBuilder log = new StringBuilder();
 
         log.append("Exploration started: ").append(dungeon.getName()).append("\n");
