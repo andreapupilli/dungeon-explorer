@@ -1,6 +1,7 @@
 package it.unicam.cs.mpgc.rpg119072.service;
 
 import it.unicam.cs.mpgc.rpg119072.model.Dungeon;
+import it.unicam.cs.mpgc.rpg119072.model.ExplorationEvent;
 import it.unicam.cs.mpgc.rpg119072.model.GameState;
 import it.unicam.cs.mpgc.rpg119072.model.Hero;
 import it.unicam.cs.mpgc.rpg119072.model.HeroClassType;
@@ -12,13 +13,15 @@ import java.util.List;
 
 /**
  * Main application service.
- * It coordinates hero creation, dungeon exploration, game state updates and persistence.
+ * It coordinates hero creation, dungeon exploration, random events,
+ * game state updates and persistence.
  */
 public class GameService {
 
     private final HeroFactory heroFactory;
     private final DungeonFactory dungeonFactory;
     private final BattleService battleService;
+    private final ExplorationEventService explorationEventService;
     private final GameRepository gameRepository;
 
     private GameState currentGameState;
@@ -27,6 +30,7 @@ public class GameService {
         this.heroFactory = new HeroFactory();
         this.dungeonFactory = new DungeonFactory();
         this.battleService = new BattleService();
+        this.explorationEventService = new ExplorationEventService();
         this.gameRepository = new JsonGameRepository();
     }
 
@@ -43,10 +47,21 @@ public class GameService {
     public String exploreDungeon(Dungeon dungeon) {
         ensureGameStarted();
 
-        String battleLog = battleService.resolveBattle(currentGameState.getHero(), dungeon);
-        currentGameState.setLastEventLog(battleLog);
+        Hero hero = currentGameState.getHero();
 
-        return battleLog;
+        ExplorationEvent event = explorationEventService.generateRandomEvent();
+        String eventLog = explorationEventService.applyEvent(hero, event);
+
+        String resultLog;
+
+        if (hero.isAlive()) {
+            resultLog = eventLog + battleService.resolveBattle(hero, dungeon);
+        } else {
+            resultLog = eventLog + "The hero could not continue the exploration and has been defeated.\n";
+        }
+
+        currentGameState.setLastEventLog(resultLog);
+        return resultLog;
     }
 
     public boolean useHealthPotion() {

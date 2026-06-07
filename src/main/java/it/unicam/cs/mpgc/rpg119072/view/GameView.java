@@ -60,15 +60,17 @@ public class GameView {
 
     public Parent createContent() {
         BorderPane root = new BorderPane();
-        root.setPadding(new Insets(16));
+        root.getStyleClass().add("root");
+        root.setPadding(new Insets(22));
 
         Label title = new Label("Dungeon Explorer");
-        title.setStyle("-fx-font-size: 26px; -fx-font-weight: bold;");
+        title.getStyleClass().add("title");
 
-        Label subtitle = new Label("Create a hero, explore dungeons and survive the adventure.");
+        Label subtitle = new Label("Create a hero, explore dangerous dungeons and survive random events.");
+        subtitle.getStyleClass().add("subtitle");
 
         VBox topBox = new VBox(4, title, subtitle);
-        topBox.setPadding(new Insets(0, 0, 16, 0));
+        topBox.setPadding(new Insets(0, 0, 18, 0));
 
         root.setTop(topBox);
         root.setLeft(createControlPanel());
@@ -82,20 +84,23 @@ public class GameView {
 
     private VBox createControlPanel() {
         VBox panel = new VBox(14);
-        panel.setPadding(new Insets(0, 16, 0, 0));
-        panel.setPrefWidth(320);
+        panel.getStyleClass().add("panel");
+        panel.setPrefWidth(340);
+        panel.setMaxWidth(340);
+        BorderPane.setMargin(panel, new Insets(0, 18, 0, 0));
 
         Label creationTitle = new Label("Hero Creation");
-        creationTitle.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
+        creationTitle.getStyleClass().add("section-title");
 
         heroNameField.setPromptText("Hero name");
 
         heroClassComboBox.setItems(FXCollections.observableArrayList(HeroClassType.values()));
         heroClassComboBox.setValue(HeroClassType.WARRIOR);
+        heroClassComboBox.setMaxWidth(Double.MAX_VALUE);
 
         GridPane creationGrid = new GridPane();
         creationGrid.setHgap(8);
-        creationGrid.setVgap(8);
+        creationGrid.setVgap(10);
 
         creationGrid.add(new Label("Name:"), 0, 0);
         creationGrid.add(heroNameField, 1, 0);
@@ -103,18 +108,26 @@ public class GameView {
         creationGrid.add(heroClassComboBox, 1, 1);
 
         Label dungeonTitle = new Label("Dungeon Exploration");
-        dungeonTitle.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
+        dungeonTitle.getStyleClass().add("section-title");
 
         List<Dungeon> dungeons = gameService.getAvailableDungeons();
         dungeonComboBox.setItems(FXCollections.observableArrayList(dungeons));
+        dungeonComboBox.setMaxWidth(Double.MAX_VALUE);
+
         if (!dungeons.isEmpty()) {
             dungeonComboBox.setValue(dungeons.get(0));
         }
 
         HBox gameButtons = new HBox(8, usePotionButton, saveButton, loadButton);
+        usePotionButton.getStyleClass().add("secondary-button");
+        saveButton.getStyleClass().add("secondary-button");
+        loadButton.getStyleClass().add("secondary-button");
 
         Label heroTitle = new Label("Current Hero");
-        heroTitle.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
+        heroTitle.getStyleClass().add("section-title");
+
+        heroInfoLabel.getStyleClass().add("info-label");
+        statsLabel.getStyleClass().add("info-label");
 
         panel.getChildren().addAll(
                 creationTitle,
@@ -136,14 +149,16 @@ public class GameView {
     }
 
     private VBox createLogPanel() {
-        VBox panel = new VBox(8);
+        VBox panel = new VBox(10);
+        panel.getStyleClass().add("panel");
 
         Label logTitle = new Label("Adventure Log");
-        logTitle.setStyle("-fx-font-size: 16px; -fx-font-weight: bold;");
+        logTitle.getStyleClass().add("section-title");
 
         logArea.setEditable(false);
         logArea.setWrapText(true);
-        logArea.setPrefHeight(500);
+        logArea.setPrefHeight(520);
+        logArea.setText("Welcome to Dungeon Explorer.\nCreate a hero or load a saved game to begin.");
 
         panel.getChildren().addAll(logTitle, logArea);
         return panel;

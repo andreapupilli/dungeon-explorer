@@ -49,6 +49,12 @@ public class Hero {
         checkLevelUp();
     }
 
+    public void addGold(int amount) {
+        if (amount > 0) {
+            this.gold += amount;
+        }
+    }
+
     private void checkLevelUp() {
         int requiredExperience = level * 100;
 
