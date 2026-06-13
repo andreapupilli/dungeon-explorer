@@ -33,6 +33,13 @@ Il progetto è stato sviluppato cercando di separare le responsabilità tra mode
 
 Il progetto è predisposto per essere compilato ed eseguito tramite Gradle Wrapper.
 
+### Clonare il repository
+
+```bash
+git clone https://github.com/andreapupilli/dungeon-explorer.git
+cd dungeon-explorer
+```
+
 ### Build
 
 ```bash
